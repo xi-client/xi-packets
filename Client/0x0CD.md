@@ -32,15 +32,11 @@ static_assert(sizeof(UnusedGardeningRequestCD) == 0xC);
 | Offset | Field | Type | Meaning | Values |
 |---|---|---|---|---|
 | +0x00 | header | uint8_t[4] | Common [packet header](../Basics/Header.md). | See linked page. |
-| +0x04 | potReference | uint16_t | Pot argument supplied to the unused builder. | 0–65535; no active menu supplies it. |
-| +0x06 | seedReference | uint16_t | Second gardening-item argument supplied to the unused builder. | 0–65535; no active menu supplies it. |
-| +0x08 | potTable | uint8_t | Table argument paired with the pot reference. | 0–255; no active menu supplies it. |
-| +0x09 | seedTable | uint8_t | Table argument paired with the second item reference. | 0–255; no active menu supplies it. |
+| +0x04 | potReference | uint16_t | Pot argument copied by an unused builder; the client never uses it. | 0–65535; no active menu supplies it. |
+| +0x06 | seedReference | uint16_t | Second item argument copied by an unused builder; the client never uses it. | 0–65535; no active menu supplies it. |
+| +0x08 | potTable | uint8_t | Table argument paired with the pot reference; the client never uses it. | 0–255; no active menu supplies it. |
+| +0x09 | seedTable | uint8_t | Table argument paired with the second item reference; the client never uses it. | 0–255; no active menu supplies it. |
 | +0x0A | unusedTail | uint8_t[2] | Left unassigned by the builder; the client does not interpret these bytes. | No defined value. |
-
-## Not known yet
-
-- Do the item references identify item kinds or item positions, and which tables do the table bytes select?
 
 ## What the client does with it
 

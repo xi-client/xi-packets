@@ -74,31 +74,7 @@ For mount n, the offset is `+0x04+n/8` and the mask is `1 << (n % 8)`.
 | 36 | `+0x08` | `0x10` | Craklaw |
 | 37 | `+0x08` | `0x20` | Alicorn |
 | 38 | `+0x08` | `0x40` | Bubble Crab |
-| 39 | `+0x08` | `0x80` | No name row in the mount text file. |
-| 40 | `+0x09` | `0x01` | No name row in the mount text file. |
-| 41 | `+0x09` | `0x02` | No name row in the mount text file. |
-| 42 | `+0x09` | `0x04` | No name row in the mount text file. |
-| 43 | `+0x09` | `0x08` | No name row in the mount text file. |
-| 44 | `+0x09` | `0x10` | No name row in the mount text file. |
-| 45 | `+0x09` | `0x20` | No name row in the mount text file. |
-| 46 | `+0x09` | `0x40` | No name row in the mount text file. |
-| 47 | `+0x09` | `0x80` | No name row in the mount text file. |
-| 48 | `+0x0A` | `0x01` | No name row in the mount text file. |
-| 49 | `+0x0A` | `0x02` | No name row in the mount text file. |
-| 50 | `+0x0A` | `0x04` | No name row in the mount text file. |
-| 51 | `+0x0A` | `0x08` | No name row in the mount text file. |
-| 52 | `+0x0A` | `0x10` | No name row in the mount text file. |
-| 53 | `+0x0A` | `0x20` | No name row in the mount text file. |
-| 54 | `+0x0A` | `0x40` | No name row in the mount text file. |
-| 55 | `+0x0A` | `0x80` | No name row in the mount text file. |
-| 56 | `+0x0B` | `0x01` | No name row in the mount text file. |
-| 57 | `+0x0B` | `0x02` | No name row in the mount text file. |
-| 58 | `+0x0B` | `0x04` | No name row in the mount text file. |
-| 59 | `+0x0B` | `0x08` | No name row in the mount text file. |
-| 60 | `+0x0B` | `0x10` | No name row in the mount text file. |
-| 61 | `+0x0B` | `0x20` | No name row in the mount text file. |
-| 62 | `+0x0B` | `0x40` | No name row in the mount text file. |
-| 63 | `+0x0B` | `0x80` | No name row in the mount text file. |
+| 39–63 | `+0x08`–`+0x0B` | `0xFFFFFF8000000000` across the whole bitmap | No name row in the mount text file. |
 
 For a made-up example, the first byte `0x06 = 0x02 + 0x04` unlocks Raptor and Tiger. Mount names and icons come from [text file 55681](https://github.com/xi-client/xi-dats/blob/master/Formats/DMsg.md); help comes from file 55682.
 

@@ -13,11 +13,11 @@ The packet is 4 bytes (`0x04`). Offsets include the [common header](../Basics/He
 ```cpp
 #include <cstdint>
 #pragma pack(push, 1)
-struct Packet0AB {
+struct GuildStockRequest {
     std::uint8_t header[4]; // +0x00
 };
 #pragma pack(pop)
-static_assert(sizeof(Packet0AB) == 0x4);
+static_assert(sizeof(GuildStockRequest) == 0x4);
 ```
 
 ## Fields

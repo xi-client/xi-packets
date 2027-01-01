@@ -39,10 +39,10 @@ static_assert(sizeof(GameDestinations) == 0x48);
 | +0x04 | signature | uint32_t | Lobby message signature. | `0x46465849` (bytes `49 58 46 46`, “IXFF”). |
 | +0x08 | command | uint32_t | Message number. The client uses the low 31 bits. | `0x00B`; bit 31 does not change the message number. |
 | +0x0C | identifier | uint8_t[16] | Message checksum bytes. | 16 binary bytes; not displayed. |
-| +0x1C | unusedCharacterId | uint32_t | The client does not read this word. | No client-defined value. |
-| +0x20 | unusedWorldCharacterId | uint32_t | The client does not read this word. | No client-defined value. |
-| +0x24 | unusedName | char[16] | The client does not read these bytes. | 16 bytes. |
-| +0x34 | unusedServerId | uint32_t | The client does not read this word. | No client-defined value. |
+| +0x1C | unusedCharacterId | uint32_t | The client does not use this word. | No client-defined value. |
+| +0x20 | unusedWorldCharacterId | uint32_t | The client does not use this word. | No client-defined value. |
+| +0x24 | unusedName | char[16] | The client does not use these bytes. | 16 bytes. |
+| +0x34 | unusedServerId | uint32_t | The client does not use this word. | No client-defined value. |
 | +0x38 | gameAddress | uint32_t | IPv4 address used to open the game session. | Four address bytes in network order. |
 | +0x3C | gamePort | uint32_t | Destination port for the game session. | Port number; low 16 bits become the network port (0–65535). |
 | +0x40 | searchAddress | uint32_t | IPv4 address for the search connection. | Four address bytes in network order. |

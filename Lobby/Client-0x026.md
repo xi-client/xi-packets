@@ -44,7 +44,7 @@ static_assert(sizeof(OpenLobby) == 0x98);
 | +0x84 | installedContent | uint32_t | Content installed on the client, copied from its configuration. | Bit table below. |
 | +0x88 | unusedTail | uint32_t[4] | Cleared extension words. | All zero. |
 
-Going by the LandSandBoat server (GPL-3.0), bits 0–11 name the following content packs. The client copies all 32 bits into its installed-content state. Its lobby icons use bits 1–11.
+Going by the LandSandBoat server, bits 0–11 name the following content packs. The client copies all 32 bits into its installed-content state. Its lobby icons use bits 1–11.
 
 ### Content bits
 
@@ -64,26 +64,7 @@ Bit flags: each value is the sum of the masks that are on.
 | 9 | `0x00000200` | Scars of Abyssea. |
 | 10 | `0x00000400` | Heroes of Abyssea. |
 | 11 | `0x00000800` | Seekers of Adoulin. |
-| 12 | `0x00001000` | No named content pack; retained in the installed-content mask. |
-| 13 | `0x00002000` | No named content pack; retained in the installed-content mask. |
-| 14 | `0x00004000` | No named content pack; retained in the installed-content mask. |
-| 15 | `0x00008000` | No named content pack; retained in the installed-content mask. |
-| 16 | `0x00010000` | No named content pack; retained in the installed-content mask. |
-| 17 | `0x00020000` | No named content pack; retained in the installed-content mask. |
-| 18 | `0x00040000` | No named content pack; retained in the installed-content mask. |
-| 19 | `0x00080000` | No named content pack; retained in the installed-content mask. |
-| 20 | `0x00100000` | No named content pack; retained in the installed-content mask. |
-| 21 | `0x00200000` | No named content pack; retained in the installed-content mask. |
-| 22 | `0x00400000` | No named content pack; retained in the installed-content mask. |
-| 23 | `0x00800000` | No named content pack; retained in the installed-content mask. |
-| 24 | `0x01000000` | No named content pack; retained in the installed-content mask. |
-| 25 | `0x02000000` | No named content pack; retained in the installed-content mask. |
-| 26 | `0x04000000` | No named content pack; retained in the installed-content mask. |
-| 27 | `0x08000000` | No named content pack; retained in the installed-content mask. |
-| 28 | `0x10000000` | No named content pack; retained in the installed-content mask. |
-| 29 | `0x20000000` | No named content pack; retained in the installed-content mask. |
-| 30 | `0x40000000` | No named content pack; retained in the installed-content mask. |
-| 31 | `0x80000000` | No named content pack; retained in the installed-content mask. |
+| 12–31 | `0xFFFFF000` | No named content pack; retained in the installed-content mask. |
 
 For a made-up example, `0x00000007 = 0x1 + 0x2 + 0x4` reports the base game, Rise of the Zilart and Chains of Promathia.
 

@@ -13,13 +13,13 @@ The packet is 8 bytes (`0x08`). Offsets include the [common header](../Basics/He
 ```cpp
 #include <cstdint>
 #pragma pack(push, 1)
-struct Packet0BF {
+struct JobPointUpgradeRequest {
     std::uint8_t header[4]; // +0x00
     std::int16_t upgradeId; // +0x04
     std::uint8_t unused06[2]; // +0x06
 };
 #pragma pack(pop)
-static_assert(sizeof(Packet0BF) == 0x8);
+static_assert(sizeof(JobPointUpgradeRequest) == 0x8);
 ```
 
 ## Fields

@@ -31,15 +31,20 @@ static_assert(sizeof(PacketHeader) == 0x4);
 
 Read the first word as little-endian. `number = word & 0x1FF`; `bytes = (word >> 9) * 4`. The next packet starts `bytes` bytes after this one's start. The size includes any trailing bytes used to round the packet up to a multiple of four. A zero size ends the client's walk through the packet group.
 
-For example, the made-up word `0x0E1A` describes packet `0x01A`, 7 four-byte units long: 28 bytes including its header. This is a pair of integer fields, not a set of independent flags.
+For example, the made-up word `0x0E1A` describes packet `0x01A`, 7 four-byte units long: 28 bytes including its header. The word contains two packed numbers:
+
+| Bits | Mask | Shift | Meaning |
+|---|---|---|---|
+| 0–8 | `0x01FF` | 0 | Packet number |
+| 9–15 | `0xFE00` | 9 | Total length in four-byte units |
 
 ### Counter
 
 The counter belongs to the datagram sequence, not to the packet number. Several packets first sent together can have the same counter. A packet sent again keeps its original counter even when it is placed in a later datagram.
 
-The client advances its datagram counter when it submits an assembled datagram and skips zero when it wraps. The seven-bit size field can represent up to 508 bytes; this client's outgoing queue supports individual packets up to 260 bytes. Packet number 0 and size 0 mark an empty outgoing queue entry.
+The client advances its datagram counter when it submits an assembled datagram and skips zero when it wraps. The seven-bit size field can represent up to 508 bytes; this client's outgoing queue supports individual packets up to 260 bytes. A packet number of 0 or a size of 0 makes an outgoing queue entry empty.
 
-The sender keeps queued client packets until the server acknowledges their first-send counter or a later counter. On receipt, the client compares both the datagram counter and each contained packet's counter with the last accepted server datagram counter. Equal or older packet counters are skipped. Comparisons use 16-bit subtraction so the sequence can wrap: a forward difference from 1 through 32767 is newer.
+The sender keeps queued client packets until the server acknowledges their first-send counter or a later counter. On receipt, the client compares both the datagram counter and each contained packet's counter with the last accepted server datagram counter. Equal or older packet counters are skipped. Comparisons use 16-bit subtraction so the sequence can wrap: a forward difference from 1 through 32768 is accepted as newer.
 
 ### Grouping packets into a datagram
 

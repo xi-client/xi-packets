@@ -40,7 +40,7 @@ static_assert(sizeof(AvailableAbilities) == 0xE4);
 | 6 | `0x40` | Make ability available `8*b+6`. |
 | 7 | `0x80` | Make ability available `8*b+7`. |
 
-For a made-up example, byte 0 equal to `0x06 = 0x02 + 0x04` enables Combo (1) and Shoulder Tackle (2). Ability-table record 528 is Berserk: it is byte 66, bit 0, at packet `+0x46`. Names and menu behavior come from [ability records](https://github.com/xi-client/xi-dats/blob/master/Formats/Chunk_53.md) and localized [ability text](https://github.com/xi-client/xi-dats/blob/master/Formats/DMsg.md). A job/pet command parameter uses the table number minus 512; see [0x01A](../Client/0x01A.md).
+For a made-up example, byte 0 equal to `0x06 = 0x02 + 0x04` enables Combo (1) and Shoulder Tackle (2). Ability-table record 528 is Mighty Strikes: it is byte 66, bit 0, at packet `+0x46`. Names and menu behavior come from [ability records](https://github.com/xi-client/xi-dats/blob/master/Formats/Chunk_53.md) and localized [ability text](https://github.com/xi-client/xi-dats/blob/master/Formats/DMsg.md). A job/pet command parameter uses the table number minus 512; see [0x01A](../Client/0x01A.md).
 
 ## What the client does with it
 

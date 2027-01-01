@@ -13,14 +13,14 @@ The packet is 8 bytes (`0x08`). Offsets include the [common header](../Basics/He
 ```cpp
 #include <cstdint>
 #pragma pack(push, 1)
-struct Packet0AA {
+struct GuildPurchaseRequest {
     std::uint8_t header[4]; // +0x00
     std::uint16_t itemId; // +0x04
     std::uint8_t inventoryArgument; // +0x06
     std::uint8_t quantity; // +0x07
 };
 #pragma pack(pop)
-static_assert(sizeof(Packet0AA) == 0x8);
+static_assert(sizeof(GuildPurchaseRequest) == 0x8);
 ```
 
 ## Fields

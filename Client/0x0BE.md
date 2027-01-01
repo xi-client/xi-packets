@@ -13,7 +13,7 @@ The packet is 12 bytes (`0x0C`). The structure shows kind 1; kinds 2 and 3 use t
 ```cpp
 #include <cstdint>
 #pragma pack(push, 1)
-struct Packet0BE {
+struct MeritRequest {
     std::uint8_t header[4]; // +0x00
     std::uint8_t kind; // +0x04
     std::uint8_t option; // +0x05
@@ -21,7 +21,7 @@ struct Packet0BE {
     std::uint32_t unusedValue; // +0x08
 };
 #pragma pack(pop)
-static_assert(sizeof(Packet0BE) == 0xC);
+static_assert(sizeof(MeritRequest) == 0xC);
 ```
 
 ## Fields

@@ -43,7 +43,7 @@ static_assert(sizeof(PlayerConfigurationUpdate) == 0x28);
 | +0x07 | unused07 | uint8_t | Cleared and sent; never read by the client. | Always 0. |
 | +0x08 | playerFlags | uint8_t | Saved player flags and packed language and GM values. | Bit tables below. |
 | +0x09 | behaviorFlags | uint8_t | Saved behaviour flags and message-filter level. | Bit tables below. |
-| +0x0A | unusedConfiguration | uint8_t | Copied from the saved configuration; never read by the client. | 0–255 in storage. |
+| +0x0A | unusedConfiguration | uint8_t | Copied back to the server; no client feature interprets this byte. | 0–255 in storage. |
 | +0x0B | statusFlags | uint8_t | Saved mentor, new-adventurer, head-display and recruitment settings. | Bit table below. |
 | +0x0C | messageFilter | uint32_t | First message-filter word. | Independent flags, below. |
 | +0x10 | messageFilter2 | uint32_t | Second message-filter word. | Independent flags, below. |
@@ -62,19 +62,19 @@ For the independent flags, 1 means the stated setting is on and 0 means it is of
 | +0x08 | 1 | `0x02` | Away |
 | +0x08 | 2 | `0x04` | Anonymous: withhold job and level information from other players |
 | +0x09 | 0 | `0x01` | Visibility setting returned by an unused query; no active client feature reads it |
-| +0x09 | 1 | `0x02` | Copied, never read by the client |
-| +0x09 | 2 | `0x04` | Copied, never read by the client |
-| +0x09 | 5 | `0x20` | Copied, never read by the client |
+| +0x09 | 1 | `0x02` | Copied back to the server; not used for a client setting |
+| +0x09 | 2 | `0x04` | Copied back to the server; not used for a client setting |
+| +0x09 | 5 | `0x20` | Copied back to the server; not used for a client setting |
 | +0x09 | 6 | `0x40` | Automatic targeting disabled |
 | +0x09 | 7 | `0x80` | Automatic party joining enabled |
 | +0x0B | 0 | `0x01` | Mentor feature unlocked; enables its Help Desk choices |
 | +0x0B | 1 | `0x02` | Mentor status enabled |
 | +0x0B | 2 | `0x04` | New adventurer status disabled |
 | +0x0B | 3 | `0x08` | Head equipment display disabled |
-| +0x0B | 4 | `0x10` | Copied, never read by the client |
+| +0x0B | 4 | `0x10` | Copied back to the server; not used for a client setting |
 | +0x0B | 5 | `0x20` | Recruitment status enabled |
-| +0x0B | 6 | `0x40` | Copied, never read by the client |
-| +0x0B | 7 | `0x80` | Copied, never read by the client |
+| +0x0B | 6 | `0x40` | Copied back to the server; not used for a client setting |
+| +0x0B | 7 | `0x80` | Copied back to the server; not used for a client setting |
 
 For a made-up example, configuration byte `+0x08 = 0x05 = 0x01 + 0x04` combines seeking a party and anonymous status, with its two packed numeric fields zero.
 
@@ -86,48 +86,76 @@ The remaining packed numeric fields are not independent flags. Extract each as `
 | +0x08 | 5–7 | `0xE0` | 5 | Saved GM level | 0–7; returned unchanged by a query. Actor name symbols use separate server state. |
 | +0x09 | 3–4 | `0x18` | 3 | System-message filter level | 0, 1, 2, 3; a message is hidden when this is greater than that message’s assigned threshold. |
 
-Byte `+0x0A` is copied from the server configuration and never read by the client. The two following words control chat and battle-message filtering.
+The two following words control chat and battle-message filtering.
 
 ### Message-filter bits
 
 Each filter word has independent bits. Set bits hide the named message group; clear bits allow it, subject to other local chat options. First-word bit 2 is only an older menu setting and has no current message rule. The other names below are the chat-filter menu labels from [message table](https://github.com/xi-client/xi-dats/blob/master/Formats/DMsg.md) bank 11. The first word is at `+0x0C`, the second at `+0x10`.
 
-| Bit | Mask | First word | Second word |
-|---|---|---|---|
-| 0 | `0x00000001` | Say | Special action effects on/by others |
-| 1 | `0x00000002` | Shout | Special actions started on/by others |
-| 2 | `0x00000004` | Older menu labels this Your successful attacks; no current message rule | Attacks by foes |
-| 3 | `0x00000008` | Emotes | Missed attacks by foes |
-| 4 | `0x00000010` | Special actions started on/by you | Attacks evaded by foes |
-| 5 | `0x00000020` | Special action effects on/by you | Damage taken by foes |
-| 6 | `0x00000040` | Attacks by you | Special action effects on/by foes |
-| 7 | `0x00000080` | Missed attacks by you | Special actions started on/by foes |
-| 8 | `0x00000100` | Attacks you evade | Campaign-Related Data |
-| 9 | `0x00000200` | Damage you take | Tell messages deemed spam |
-| 10 | `0x00000400` | Special action effects on/by NPCs | Shout/Yell messages deemed spam |
-| 11 | `0x00000800` | Attacks by NPCs | No menu setting; not used for message filtering |
-| 12 | `0x00001000` | Missed attacks by NPCs | No menu setting; not used for message filtering |
-| 13 | `0x00002000` | Special action effects on/by party | Job-specific emote |
-| 14 | `0x00004000` | Attacks by party | Yell |
-| 15 | `0x00008000` | Missed attacks by party | Messages from alter egos |
-| 16 | `0x00010000` | Attacks evaded by party | No menu setting; not used for message filtering |
-| 17 | `0x00020000` | Damage taken by party | Assist J |
-| 18 | `0x00040000` | Special action effects on/by allies | Assist E |
-| 19 | `0x00080000` | Attacks by allies | No menu setting; not used for message filtering |
-| 20 | `0x00100000` | Missed attacks by allies | No menu setting; not used for message filtering |
-| 21 | `0x00200000` | Attacks evaded by allies | No menu setting; not used for message filtering |
-| 22 | `0x00400000` | Damage taken by allies | No menu setting; not used for message filtering |
-| 23 | `0x00800000` | Special actions started on/by party | No menu setting; not used for message filtering |
-| 24 | `0x01000000` | Special actions started on/by allies | No menu setting; not used for message filtering |
-| 25 | `0x02000000` | Special actions started on/by NPCs | No menu setting; not used for message filtering |
-| 26 | `0x04000000` | Others' synthesis and fishing results | No menu setting; not used for message filtering |
-| 27 | `0x08000000` | Lot results | No menu setting; not used for message filtering |
-| 28 | `0x10000000` | Attacks by others | No menu setting; not used for message filtering |
-| 29 | `0x20000000` | Missed attacks by others | No menu setting; not used for message filtering |
-| 30 | `0x40000000` | Attacks evaded by others | No menu setting; not used for message filtering |
-| 31 | `0x80000000` | Damage taken by others | No menu setting; not used for message filtering |
+First word (`+0x0C`):
 
-For a made-up example, first word `0x00000003 = 0x1 + 0x2` hides Say and Shout. Second word `0x0000C000 = 0x4000 + 0x8000` hides Yell and messages from alter egos.
+| Bit | Mask | Meaning |
+|---|---|---|
+| 0 | `0x00000001` | Say |
+| 1 | `0x00000002` | Shout |
+| 2 | `0x00000004` | Older menu labels this Your successful attacks; no current message rule |
+| 3 | `0x00000008` | Emotes |
+| 4 | `0x00000010` | Special actions started on/by you |
+| 5 | `0x00000020` | Special action effects on/by you |
+| 6 | `0x00000040` | Attacks by you |
+| 7 | `0x00000080` | Missed attacks by you |
+| 8 | `0x00000100` | Attacks you evade |
+| 9 | `0x00000200` | Damage you take |
+| 10 | `0x00000400` | Special action effects on/by NPCs |
+| 11 | `0x00000800` | Attacks by NPCs |
+| 12 | `0x00001000` | Missed attacks by NPCs |
+| 13 | `0x00002000` | Special action effects on/by party |
+| 14 | `0x00004000` | Attacks by party |
+| 15 | `0x00008000` | Missed attacks by party |
+| 16 | `0x00010000` | Attacks evaded by party |
+| 17 | `0x00020000` | Damage taken by party |
+| 18 | `0x00040000` | Special action effects on/by allies |
+| 19 | `0x00080000` | Attacks by allies |
+| 20 | `0x00100000` | Missed attacks by allies |
+| 21 | `0x00200000` | Attacks evaded by allies |
+| 22 | `0x00400000` | Damage taken by allies |
+| 23 | `0x00800000` | Special actions started on/by party |
+| 24 | `0x01000000` | Special actions started on/by allies |
+| 25 | `0x02000000` | Special actions started on/by NPCs |
+| 26 | `0x04000000` | Others' synthesis and fishing results |
+| 27 | `0x08000000` | Lot results |
+| 28 | `0x10000000` | Attacks by others |
+| 29 | `0x20000000` | Missed attacks by others |
+| 30–31 | `0xC0000000` | Copied; not used for message filtering |
+
+Second word (`+0x10`):
+
+| Bit | Mask | Meaning |
+|---|---|---|
+| 0 | `0x00000001` | Attacks evaded by others |
+| 1 | `0x00000002` | Damage taken by others |
+| 2 | `0x00000004` | Special action effects on/by others |
+| 3 | `0x00000008` | Special actions started on/by others |
+| 4 | `0x00000010` | Attacks by foes |
+| 5 | `0x00000020` | Missed attacks by foes |
+| 6 | `0x00000040` | Attacks evaded by foes |
+| 7 | `0x00000080` | Damage taken by foes |
+| 8 | `0x00000100` | Special action effects on/by foes |
+| 9 | `0x00000200` | Special actions started on/by foes |
+| 10 | `0x00000400` | Campaign-Related Data |
+| 11 | `0x00000800` | Tell messages deemed spam |
+| 12 | `0x00001000` | Shout/Yell messages deemed spam |
+| 13 | `0x00002000` | No menu setting; not used for message filtering |
+| 14 | `0x00004000` | No menu setting; not used for message filtering |
+| 15 | `0x00008000` | Job-specific emote |
+| 16 | `0x00010000` | Yell |
+| 17 | `0x00020000` | Messages from alter egos |
+| 18 | `0x00040000` | No menu setting; not used for message filtering |
+| 19 | `0x00080000` | Assist J |
+| 20 | `0x00100000` | Assist E |
+| 21–31 | `0xFFE00000` | Copied; not used for message filtering |
+
+For a made-up example, first word `0x00000003 = 0x1 + 0x2` hides Say and Shout. Second word `0x00030000 = 0x10000 + 0x20000` hides Yell and messages from alter egos.
 
 ### Update kinds
 
@@ -149,39 +177,10 @@ Going by the LandSandBoat server, kind 0’s separate value describes search lan
 | 2 | `0x00000004` | German |
 | 3 | `0x00000008` | French |
 | 4 | `0x00000010` | Other |
-| 5 | `0x00000020` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 6 | `0x00000040` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 7 | `0x00000080` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 8 | `0x00000100` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 9 | `0x00000200` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 10 | `0x00000400` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 11 | `0x00000800` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 12 | `0x00001000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 13 | `0x00002000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 14 | `0x00004000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 15 | `0x00008000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 16 | `0x00010000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 17 | `0x00020000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 18 | `0x00040000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 19 | `0x00080000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 20 | `0x00100000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 21 | `0x00200000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 22 | `0x00400000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 23 | `0x00800000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 24 | `0x01000000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 25 | `0x02000000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 26 | `0x04000000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 27 | `0x08000000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 28 | `0x10000000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 29 | `0x20000000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 30 | `0x40000000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
-| 31 | `0x80000000` | No party-menu choice; bits 16–31 are zeroed by the callers’ 16-bit conversion. |
+| 5–15 | `0x0000FFE0` | No party-menu choice; copied from the saved mask |
+| 16–31 | `0xFFFF0000` | Always 0 in kind 1; the client sends only the saved mask’s low 16 bits |
 
 For a made-up example, `0x00000003 = 0x1 + 0x2` selects Japanese and English. If all menu choices are cleared, the menu restores the client’s own language. Kinds 2 and 3 have no active use that assigns names to their 32 possible single-bit values.
-
-## Not known yet
-
-- What server operations were intended for the unused kind 2 and kind 3 builders?
 
 ## What the client does with it
 

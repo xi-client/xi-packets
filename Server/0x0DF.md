@@ -4,7 +4,7 @@ Checked against the December 2026 client.
 
 ## What it is for
 
-Refreshes a known member’s HP, MP, TP, jobs and Monstrosity name. The party and alliance rows use these values for numbers, gauges, name color and job details. Membership itself comes from [0x0C8](../Server/0x0C8.md) or [0x0E2](../Server/0x0E2.md).
+Refreshes a known member’s HP, MP, TP, jobs and Monstrosity name. The party and alliance rows use these values for numbers, gauges, HP number color and job details. Membership itself comes from [0x0C8](../Server/0x0C8.md) or [0x0E2](../Server/0x0E2.md).
 
 ## Layout
 
@@ -13,7 +13,7 @@ The packet is 40 bytes (`0x28`). Offsets include the [common header](../Basics/H
 ```cpp
 #include <cstdint>
 #pragma pack(push, 1)
-struct Packet0DF {
+struct GroupMemberVitals {
     std::uint8_t header[4];                     // +0x00
     std::uint32_t serverId;                     // +0x04
     std::int32_t hp;                            // +0x08
@@ -36,7 +36,7 @@ struct Packet0DF {
     std::uint8_t unused26[2];                   // +0x26
 };
 #pragma pack(pop)
-static_assert(sizeof(Packet0DF) == 0x28);
+static_assert(sizeof(GroupMemberVitals) == 0x28);
 ```
 
 ## Fields
@@ -49,7 +49,7 @@ static_assert(sizeof(Packet0DF) == 0x28);
 | +0x0C | mp | int32_t | Current MP printed in the member row. | −2147483648–2147483647 MP in storage; ordinary MP is nonnegative. |
 | +0x10 | tp | int32_t | TP printed when party TP display is enabled; values at least 1000 use the ready color. | −2147483648–2147483647 TP in storage; 1000 = one weapon skill’s normal minimum. |
 | +0x14 | actorIndex | uint16_t | Zone actor index used to target or request updates for this member. | 0–65535. |
-| +0x16 | hpPercent | uint8_t | HP gauge fill and name-color thresholds. | 0–255 percent in storage; normal gauge 0–100%. Color bands: below 25, 25–49, 50–74, at least 75. |
+| +0x16 | hpPercent | uint8_t | HP gauge fill and HP number color thresholds. | 0–255 percent in storage; normal gauge 0–100%. Color bands: below 25, 25–49, 50–74, at least 75. |
 | +0x17 | mpPercent | uint8_t | MP gauge fill. | 0–255 percent in storage; normal gauge 0–100%. |
 | +0x18 | kind | uint8_t | Member table to search. | Kinds 0–6 below; 5 shares table 0. |
 | +0x19 | inMogHouse | uint8_t | Whether to keep zone as this member’s Mog House zone. | 0 clears it; 1–255 store the supplied zone. |
@@ -88,12 +88,7 @@ Job values are the [job IDs](../Server/0x061.md#jobs): 0 no job; 1 Warrior; 2 Mo
 |---|---|---|
 | 0 | `0x01` | Copied into the member record; no later client interpretation. |
 | 1 | `0x02` | Copied into the member record; no later client interpretation. |
-| 2 | `0x04` | The client never reads this bit. |
-| 3 | `0x08` | The client never reads this bit. |
-| 4 | `0x10` | The client never reads this bit. |
-| 5 | `0x20` | The client never reads this bit. |
-| 6 | `0x40` | The client never reads this bit. |
-| 7 | `0x80` | The client never reads this bit. |
+| 2–7 | `0xFC` | The client never reads these bits. |
 
 For a made-up example, `3 = 0x01 + 0x02` copies both bits into the member record. Neither bit changes the party display.
 

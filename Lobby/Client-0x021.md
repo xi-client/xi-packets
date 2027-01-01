@@ -53,7 +53,7 @@ static_assert(sizeof(CreateCharacter) == 0x90);
 | +0x30 | race | uint16_t | Race and sex used to build the character preview. | 1 Hume male; 2 Hume female; 3 Elvaan male; 4 Elvaan female; 5 Tarutaru male; 6 Tarutaru female; 7 Mithra; 8 Galka. Storage 0–65535. |
 | +0x32 | mainJob | uint8_t | Main job displayed beside the level. | Job numbers below; storage 0–255. |
 | +0x33 | unusedSupportJob | uint8_t | Stored with the record; not read by the character-selection screen. | 0 when creating a character. |
-| +0x34 | face | uint16_t | Face selected during creation. Also copied into the selection row; the preview itself uses models[0]. | Creation choices 0–7 (faces 1–8); storage 0–65535. |
+| +0x34 | face | uint16_t | Face selected during creation. The rename prompt also uses this choice. The preview uses models[0]. | Creation choices 0–7 (faces 1–8); storage 0–65535. |
 | +0x36 | nation | uint8_t | Starting nation chosen during creation. Copied into the selection row; no later selection-screen use. | 0 San d’Oria; 1 Bastok; 2 Windurst; storage 0–255. |
 | +0x37 | unused07 | uint8_t | Stored with the record; the client does not interpret this byte. | 0 when creating a character. |
 | +0x38 | hair | uint8_t | Hair selected during creation. Also copied into the selection row; the preview itself uses models[0]. | Creation choices 0 and 1 (the two hair choices); storage 0–255. |

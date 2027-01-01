@@ -27,7 +27,7 @@ static_assert(sizeof(InspectionComment) == 0x80);
 | Offset | Field | Type | Meaning | Values |
 |---|---|---|---|---|
 | +0x00 | header | uint8_t[4] | Common [packet header](../Basics/Header.md). | See linked page. |
-| +0x04 | message | char[123] | Inspection comment in the client’s Shift-JIS based text encoding. | 123 bytes. Shorter text is NUL-padded; the copy itself does not add a terminator when all 123 bytes are used. |
+| +0x04 | message | char[123] | Inspection comment in the client’s Shift-JIS based text encoding. | The editor sends three 40-byte lines padded with spaces, followed by three spaces. These 123 bytes have no NUL terminator. |
 | +0x7F | unusedTail | uint8_t | The client leaves this byte unassigned and does not interpret it. | No defined value. |
 
 ## What the client does with it

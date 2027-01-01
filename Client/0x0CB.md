@@ -28,13 +28,9 @@ static_assert(sizeof(MogHouseCommand) == 0x8);
 | Offset | Field | Type | Meaning | Values |
 |---|---|---|---|---|
 | +0x00 | header | uint8_t[4] | Common [packet header](../Basics/Header.md). | See linked page. |
-| +0x04 | command | uint8_t | Requested room action. | 1 open to visitors; 2 close to visitors; 5 select room style. Other values have no caller. |
-| +0x05 | room | uint8_t | Room choice argument. | 0 for commands 1 and 2; 1 for the room-style list. |
-| +0x06 | style | uint16_t | Room-style choice. | 0 for commands 1 and 2; 615–618 for command 5, named below. |
-
-### Commands 1 and 2
-
-Same structure as above: room and style are both zero. Command 1 opens the house to visitors; command 2 closes it.
+| +0x04 | command | uint8_t | Open or close the house. The room-style request is below. | 1 open to visitors; 2 close to visitors. |
+| +0x05 | room | uint8_t | No room choice for opening or closing the house. | 0. |
+| +0x06 | style | uint16_t | No style choice for opening or closing the house. | 0. |
 
 ### Command 5
 

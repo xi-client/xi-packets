@@ -16,6 +16,7 @@ When you open a pull request, you confirm both, and you agree that your changes 
 Use only these kinds of sources:
 
   * The retail Windows client of Final Fantasy XI: disassembly and runtime observation of a purchased, publicly released build.
+  * The text and item files installed with that client.
   * The executable from the publicly released PlayStation 2 retail disc (used for names).
   * Publicly available community projects, credited in the [README](README.md).
 

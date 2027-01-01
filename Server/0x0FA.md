@@ -13,11 +13,11 @@ The total length N comes from the [common header](../Basics/Header.md); no fixed
 ```cpp
 #include <cstdint>
 #pragma pack(push, 1)
-struct Packet0FA {
+struct MogHouseOperationNotice {
     std::uint8_t header[4];                     // +0x00
 };
 #pragma pack(pop)
-static_assert(sizeof(Packet0FA) == 0x4);
+static_assert(sizeof(MogHouseOperationNotice) == 0x4);
 ```
 
 ## Fields

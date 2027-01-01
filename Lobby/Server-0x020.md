@@ -68,7 +68,7 @@ Record `i` begins at `B = 0x20 + 0x8C*i`. All offsets in this table are relative
 | B + 0x0B | worldCharacterIdHigh | uint8_t | High eight bits of the world character ID used to enter the game. | 0–255; combined ID is 0–16777215. |
 | B + 0x0C | characterName | char[16] | Character name displayed in the selection row. | 16-byte NUL-terminated single-byte text; a single space followed by NUL means an empty Content ID. |
 | B + 0x1C | worldName | char[16] | World name displayed beside the character. | Up to 15 single-byte characters followed by NUL; 16-byte field. |
-| B + 0x2C | appearance | uint8_t[96] | 96-byte appearance record. Same as Client 0x021 from +0x30 onward; Its packet offset is B + (the Client 0x021 field offset) − 0x04. | See [the appearance fields](../Lobby/Client-0x021.md#fields); incoming unused spans are stored unchanged. |
+| B + 0x2C | appearance | uint8_t[96] | 96-byte appearance record. Same as Client 0x021 from +0x30 onward; its packet offset is B + (the Client 0x021 field offset) − 0x04. | See [the appearance fields](../Lobby/Client-0x021.md#fields); incoming unused spans are stored unchanged. |
 
 The world character ID for [Client 0x00A](../Client/0x00A.md) is `worldCharacterIdLow + (worldCharacterIdHigh << 16)`. It is separate from the Content ID and world number.
 
@@ -80,12 +80,7 @@ Bit flags: each value is the sum of the masks that are on.
 |---|---|---|
 | 0 | `0x01` | Require a replacement name before entering the game. |
 | 1 | `0x02` | Draw status mark 235 from the lobby image set `menu    lobbywin` beside the name; the artwork is defined by the [menu image set](https://github.com/xi-client/xi-dats/blob/master/Formats/Chunk_31.md). |
-| 2 | `0x04` | The client does not read this bit. |
-| 3 | `0x08` | The client does not read this bit. |
-| 4 | `0x10` | The client does not read this bit. |
-| 5 | `0x20` | The client does not read this bit. |
-| 6 | `0x40` | The client does not read this bit. |
-| 7 | `0x80` | The client does not read this bit. |
+| 2–7 | `0xFC` | Not used by the client. |
 
 For a made-up example, `3 = 0x1 + 0x2` requires a new name and displays the status mark. Status 2 restricts selection separately from these bits.
 

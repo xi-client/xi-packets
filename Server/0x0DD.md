@@ -53,10 +53,10 @@ static_assert(sizeof(GroupMemberStatusPrefix) == 0x28);
 | +0x1A | memberNumber | uint8_t | Member number used to resolve event-script member references. | 0–255; reference 0 selects the local player instead of comparing this number. |
 | +0x1B | inMogHouse | uint8_t | Whether to store a Mog House zone for this member. | 0 no; 1–255 yes. |
 | +0x1C | kind | uint8_t | Table containing the member. | Same group-kind mapping as 0x0C8. |
-| +0x1D | hpPercent | uint8_t | HP percentage for the gauge. | 0–100 percent in ordinary use; byte storage 0–255. |
+| +0x1D | hpPercent | uint8_t | HP gauge fill and HP number color. | 0–100 percent in ordinary use; byte storage 0–255. Color bands: below 25, 25–49, 50–74, at least 75. |
 | +0x1E | mpPercent | uint8_t | MP percentage for the gauge. | 0–100 percent in ordinary use; byte storage 0–255. |
 | +0x1F | unused1F | uint8_t | The client never reads these bytes. | No defined value. |
-| +0x20 | zone | uint16_t | Zone for a remote member and for Mog House location. | 0–65535. With inMogHouse nonzero, zone 0 uses the local player’s zone. |
+| +0x20 | zone | uint16_t | Nonzero marks the member as remote for the party display. Also supplies the Mog House zone when inMogHouse is nonzero. | 0–65535 zone IDs. For the Mog House location only, 0 uses the local player’s zone. |
 | +0x22 | mainJob | uint8_t | Main job. | See job-number table. |
 | +0x23 | mainLevel | uint8_t | Main-job level. | 0–255 levels in storage. |
 | +0x24 | supportJob | uint8_t | Support job. | See job-number table. |
@@ -91,29 +91,7 @@ The attribute word extends the low-byte roles with:
 | Bit | Mask | Meaning |
 |---|---|---|
 | 8 | `0x00000100` | Level Sync target; the party menu marks this member and uses it when ending or changing Level Sync. |
-| 9 | `0x00000200` | Stored with the member; no separate client behavior. |
-| 10 | `0x00000400` | Stored with the member; no separate client behavior. |
-| 11 | `0x00000800` | Stored with the member; no separate client behavior. |
-| 12 | `0x00001000` | Stored with the member; no separate client behavior. |
-| 13 | `0x00002000` | Stored with the member; no separate client behavior. |
-| 14 | `0x00004000` | Stored with the member; no separate client behavior. |
-| 15 | `0x00008000` | Stored with the member; no separate client behavior. |
-| 16 | `0x00010000` | Stored with the member; no separate client behavior. |
-| 17 | `0x00020000` | Stored with the member; no separate client behavior. |
-| 18 | `0x00040000` | Stored with the member; no separate client behavior. |
-| 19 | `0x00080000` | Stored with the member; no separate client behavior. |
-| 20 | `0x00100000` | Stored with the member; no separate client behavior. |
-| 21 | `0x00200000` | Stored with the member; no separate client behavior. |
-| 22 | `0x00400000` | Stored with the member; no separate client behavior. |
-| 23 | `0x00800000` | Stored with the member; no separate client behavior. |
-| 24 | `0x01000000` | Stored with the member; no separate client behavior. |
-| 25 | `0x02000000` | Stored with the member; no separate client behavior. |
-| 26 | `0x04000000` | Stored with the member; no separate client behavior. |
-| 27 | `0x08000000` | Stored with the member; no separate client behavior. |
-| 28 | `0x10000000` | Stored with the member; no separate client behavior. |
-| 29 | `0x20000000` | Stored with the member; no separate client behavior. |
-| 30 | `0x40000000` | Stored with the member; no separate client behavior. |
-| 31 | `0x80000000` | Stored with the member; no separate client behavior. |
+| 9–31 | `0xFFFFFE00` | Stored with the member; no separate client behavior. |
 
 For a made-up example, `attributes = 0x105 = 1 + 0x04 + 0x100` selects party 1, party leader, and Level Sync.
 
@@ -123,12 +101,7 @@ For a made-up example, `attributes = 0x105 = 1 + 0x04 + 0x100` selects party 1, 
 |---|---|---|
 | 0 | `0x01` | Stored with the member; not used by the client. |
 | 1 | `0x02` | Stored with the member; not used by the client. |
-| 2 | `0x04` | The client never reads this bit. |
-| 3 | `0x08` | The client never reads this bit. |
-| 4 | `0x10` | The client never reads this bit. |
-| 5 | `0x20` | The client never reads this bit. |
-| 6 | `0x40` | The client never reads this bit. |
-| 7 | `0x80` | The client never reads this bit. |
+| 2–7 | `0xFC` | The client never reads these bits. |
 
 For a made-up example, `storedFlags = 3 = 0x01 + 0x02` stores both flags without changing the display.
 
@@ -136,7 +109,7 @@ For a made-up example, `storedFlags = 3 = 0x01 + 0x02` stores both flags without
 
 The member name starts at `+0x28`. The client copies at most `min(15, packetBytes - 44)` bytes and adds a NUL; a zero-length name leaves the member unchanged. Allow four bytes after the used name bytes when choosing the packet length, then round up to four bytes. Name bytes use the client’s Shift-JIS based text encoding.
 
-The group kind follows the [roster’s mapping](../Server/0x0C8.md#group-kind). Zone numbers select the [zone-name text table](https://github.com/xi-client/xi-dats/blob/master/Formats/DMsg.md); for example, 230 is Southern San d’Oria and 231 is Northern San d’Oria. A nonzero zone is kept as the member’s remote location. With inMogHouse zero, the stored Mog House location is cleared.
+The group kind follows the [roster’s mapping](../Server/0x0C8.md#group-kind). Zone numbers select the [zone-name text table](https://github.com/xi-client/xi-dats/blob/master/Formats/DMsg.md); for example, 230 is Southern San d’Oria and 231 is Northern San d’Oria. A nonzero zone dims the member’s name and replaces vitals with a zone label, even when it equals the local zone. The label uses the zone saved by the roster or [0x0E2](../Server/0x0E2.md); this packet does not replace that saved zone. With inMogHouse zero, the stored Mog House location is cleared.
 
 ### Job numbers
 

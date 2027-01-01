@@ -2,12 +2,14 @@
 
 The network messages Final Fantasy XI (FFXI) sends between the client and the server: what each packet is for, every field in it, and what each value means.
 
-**Status: just started.** The packet pages are not written yet.
+The pages describe the December 2026 version of the client.
 
-## How it will be organized
+## Where to start
 
-  * `Client/`: packets the client sends to the server, one page per packet number.
-  * `Server/`: packets the server sends to the client, one page per packet number.
+  * [The common packet header](Basics/Header.md): the four bytes every game packet starts with.
+  * [Packets the client sends](Client/README.md)
+  * [Packets the server sends](Server/README.md)
+  * [Lobby packets](Lobby/README.md): login, character list and character creation.
 
 ## What each page covers
 
@@ -15,13 +17,14 @@ The network messages Final Fantasy XI (FFXI) sends between the client and the se
   * **Layout:** the packet as a C++ struct. Numbers are little-endian. Packets whose contents change by type get one struct per type.
   * **Fields:** one row per field, with its offset, size and meaning. Bit flags are listed bit by bit. Fixed lists give every value the client handles, including values it never expects to see in normal play.
   * **What the client does with it:** how the client fills in or uses the fields, in plain words. Pages do not list function addresses, because they change with every client update.
-  * **Not known yet:** what could not be worked out.
+  * **Not known yet:** what could not be worked out. Most pages have nothing left here, so they leave it out.
 
 ## Rules
 
   * The retail client decides. A field gets a name or meaning only when the client's code supports it.
   * A meaning worked out from context says so. If nothing supports one, the page says "Unknown".
   * "The client never reads this" and "unknown" are different things, and pages keep them apart.
+  * When the client only stores a number or hands it on, the name for it may come from the [LandSandBoat](https://github.com/LandSandBoat/server) server emulator. The page then says "Going by the LandSandBoat server".
   * Other projects can show where to look. Their text and layouts are not copied here.
   * No captured player data: no names, messages, account details or addresses.
 

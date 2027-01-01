@@ -33,7 +33,7 @@ static_assert(sizeof(LobbyError) == 0x24);
 | +0x04 | signature | uint32_t | Lobby message signature. | `0x46465849` (bytes `49 58 46 46`, “IXFF”). |
 | +0x08 | command | uint32_t | Message number. The client uses the low 31 bits. | `0x004`; bit 31 does not change the message number. |
 | +0x0C | identifier | uint8_t[16] | Message checksum bytes. | 16 binary bytes; not displayed. |
-| +0x1C | unusedSessionId | uint32_t | The client never reads this word. | No client-defined value. |
+| +0x1C | unusedSessionId | uint32_t | The client does not use this word. | No client-defined value. |
 | +0x20 | errorCode | uint32_t | Reason the pending lobby request failed; used to choose an error dialog. | 0–4294967295 in storage; named codes below. |
 
 ### Error codes

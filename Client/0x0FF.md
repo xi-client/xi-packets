@@ -1,10 +1,10 @@
-# 0x0FF — Discard a growing plant
+# 0x0FF — Dry out a plant
 
 Checked against the December 2026 client.
 
 ## What it is for
 
-Sent after the player confirms discarding a plant in a Mog House flowerpot. It identifies the flowerpot by item number, position, and container. Harvesting uses [0x0FE](../Client/0x0FE.md).
+Sent after the player confirms drying out a plant in a Mog House flowerpot. It identifies the flowerpot by item number, position, and container. Harvesting uses [0x0FE](../Client/0x0FE.md).
 
 ## Layout
 
@@ -13,14 +13,14 @@ The packet is 8 bytes (`0x8`). Offsets include the [common header](../Basics/Hea
 ```cpp
 #include <cstdint>
 #pragma pack(push, 1)
-struct Packet0FF {
+struct DryPlant {
     std::uint8_t header[4]; // +0x00
     std::uint16_t flowerpotItem; // +0x04
     std::uint8_t itemIndex; // +0x06
     std::uint8_t container; // +0x07
 };
 #pragma pack(pop)
-static_assert(sizeof(Packet0FF) == 0x8);
+static_assert(sizeof(DryPlant) == 0x8);
 ```
 
 ## Fields

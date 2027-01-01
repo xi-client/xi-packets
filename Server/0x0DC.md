@@ -46,12 +46,7 @@ static_assert(sizeof(GroupInvitation) == 0x20);
 |---|---|---|
 | 0 | `0x01` | Use neutral invitation wording instead of the race-dependent pronoun. |
 | 1 | `0x02` | Suppress the chat notice. It does not cancel the invitation or suppress the party-invitation sound. |
-| 2 | `0x04` | The client never reads this bit. |
-| 3 | `0x08` | The client never reads this bit. |
-| 4 | `0x10` | The client never reads this bit. |
-| 5 | `0x20` | The client never reads this bit. |
-| 6 | `0x40` | The client never reads this bit. |
-| 7 | `0x80` | The client never reads this bit. |
+| 2–7 | `0xFC` | The client never reads these bits. |
 
 For a made-up example, `0x03 = 0x01 + 0x02` selects neutral wording and hides the chat notice.
 

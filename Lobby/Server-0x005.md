@@ -36,9 +36,9 @@ static_assert(sizeof(LobbyAccepted) == 0x28);
 | +0x0C | identifier | uint8_t[16] | Message checksum bytes. | 16 binary bytes; not displayed. |
 | +0x1C | credentialState | uint32_t | Login credential state. | 32-bit field; not displayed. |
 | +0x20 | registeredContent | uint32_t | Content available to the account; stored in the server-content mask. | Content bits defined in [Client 0x026](../Lobby/Client-0x026.md). |
-| +0x24 | features | uint32_t | Controls feature marks on the lobby screen. | Bit table below. |
+| +0x24 | features | uint32_t | Controls lobby marks and use of Mog Wardrobes 3–8. | Bit table below. |
 
-Going by the LandSandBoat server (GPL-3.0), the content and feature bits have the names below. The client uses registered content together with installed content to brighten available expansion icons. The three add-on stories also require Rise of the Zilart to be available and installed. The startup comparison checks bits 0–4 and 11–13 for registered content absent from the installation and shows a missing-expansion notice. Other content bits are retained but do not select an additional named lobby icon.
+Going by the LandSandBoat server, the content and feature bits have the names below. The client uses registered content together with installed content to brighten available expansion icons. The three add-on stories also require Rise of the Zilart to be available and installed. The startup comparison checks bits 0–4 and 11–13 for registered content absent from the installation and shows a missing-expansion notice. Other content bits are retained but do not select an additional named lobby icon.
 
 ### Feature bits
 
@@ -47,39 +47,16 @@ Bit flags: each value is the sum of the masks that are on.
 | Bit | Mask | Meaning |
 |---|---|---|
 | 0 | `0x00000001` | Show the security-token mark on the lobby screen. |
-| 1 | `0x00000002` | The client does not read this bit. |
-| 2 | `0x00000004` | Brighten the Mog Wardrobe 3 mark; clear dims it. |
-| 3 | `0x00000008` | Brighten the Mog Wardrobe 4 mark; clear dims it. |
-| 4 | `0x00000010` | Brighten the Mog Wardrobe 5 mark; clear dims it. |
-| 5 | `0x00000020` | Brighten the Mog Wardrobe 6 mark; clear dims it. |
-| 6 | `0x00000040` | Brighten the Mog Wardrobe 7 mark; clear dims it. |
-| 7 | `0x00000080` | Brighten the Mog Wardrobe 8 mark; clear dims it. |
-| 8 | `0x00000100` | The client does not read this bit. |
-| 9 | `0x00000200` | The client does not read this bit. |
-| 10 | `0x00000400` | The client does not read this bit. |
-| 11 | `0x00000800` | The client does not read this bit. |
-| 12 | `0x00001000` | The client does not read this bit. |
-| 13 | `0x00002000` | The client does not read this bit. |
-| 14 | `0x00004000` | The client does not read this bit. |
-| 15 | `0x00008000` | The client does not read this bit. |
-| 16 | `0x00010000` | The client does not read this bit. |
-| 17 | `0x00020000` | The client does not read this bit. |
-| 18 | `0x00040000` | The client does not read this bit. |
-| 19 | `0x00080000` | The client does not read this bit. |
-| 20 | `0x00100000` | The client does not read this bit. |
-| 21 | `0x00200000` | The client does not read this bit. |
-| 22 | `0x00400000` | The client does not read this bit. |
-| 23 | `0x00800000` | The client does not read this bit. |
-| 24 | `0x01000000` | The client does not read this bit. |
-| 25 | `0x02000000` | The client does not read this bit. |
-| 26 | `0x04000000` | The client does not read this bit. |
-| 27 | `0x08000000` | The client does not read this bit. |
-| 28 | `0x10000000` | The client does not read this bit. |
-| 29 | `0x20000000` | The client does not read this bit. |
-| 30 | `0x40000000` | The client does not read this bit. |
-| 31 | `0x80000000` | The client does not read this bit. |
+| 1 | `0x00000002` | Not used by the client. |
+| 2 | `0x00000004` | Enable use of Mog Wardrobe 3 and brighten its lobby mark; clear disables use and dims the mark. |
+| 3 | `0x00000008` | Enable use of Mog Wardrobe 4 and brighten its lobby mark; clear disables use and dims the mark. |
+| 4 | `0x00000010` | Enable use of Mog Wardrobe 5 and brighten its lobby mark; clear disables use and dims the mark. |
+| 5 | `0x00000020` | Enable use of Mog Wardrobe 6 and brighten its lobby mark; clear disables use and dims the mark. |
+| 6 | `0x00000040` | Enable use of Mog Wardrobe 7 and brighten its lobby mark; clear disables use and dims the mark. |
+| 7 | `0x00000080` | Enable use of Mog Wardrobe 8 and brighten its lobby mark; clear disables use and dims the mark. |
+| 8–31 | `0xFFFFFF00` | Not used by the client. |
 
-For a made-up example, `0x0000000C = 0x4 + 0x8` brightens the Mog Wardrobe 3 and 4 marks. These bits control the lobby marks; in-game storage access is reported separately.
+For a made-up example, `0x0000000C = 0x4 + 0x8` brightens the Mog Wardrobe 3 and 4 marks. The wardrobe bits also control equipment selection and use, and dim unavailable rows in the item-transfer menus.
 
 ## What the client does with it
 

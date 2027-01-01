@@ -13,13 +13,13 @@ The packet is 8 bytes (`0x8`). Offsets include the [common header](../Basics/Hea
 ```cpp
 #include <cstdint>
 #pragma pack(push, 1)
-struct Packet0DE {
+struct GroupInvitationEnd {
     std::uint8_t header[4];                     // +0x00
     std::uint8_t reason;                        // +0x04
     std::uint8_t unused05[3];                   // +0x05
 };
 #pragma pack(pop)
-static_assert(sizeof(Packet0DE) == 0x8);
+static_assert(sizeof(GroupInvitationEnd) == 0x8);
 ```
 
 ## Fields
