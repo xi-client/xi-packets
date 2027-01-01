@@ -14,7 +14,7 @@ The network messages Final Fantasy XI (FFXI) sends between the client and the se
   * **What it is for:** when the packet is sent and what it changes in the game.
   * **Layout:** the packet as a C++ struct. Numbers are little-endian. Packets whose contents change by type get one struct per type.
   * **Fields:** one row per field, with its offset, size and meaning. Bit flags are listed bit by bit. Fixed lists give every value the client handles, including values it never expects to see in normal play.
-  * **Client code:** the functions in `FFXiMain.dll` that build or read the packet, with the client version they were read from.
+  * **What the client does with it:** how the client fills in or uses the fields, in plain words. Pages do not list function addresses, because they change with every client update.
   * **Not known yet:** what could not be worked out.
 
 ## Rules

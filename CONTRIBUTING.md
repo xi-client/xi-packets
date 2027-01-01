@@ -32,10 +32,10 @@ Each packet has one page, in `Client/` if the client sends it or `Server/` if th
   * Layout: the full structure in a `cpp` block, with every field named. Packets whose contents change by type get one structure per type;
   * Fields: a table per structure with the offset, field, type, meaning and values of every field. Show flags bit by bit. List every value the client handles, with what each one means; for an amount, give the range and the unit;
   * Not known yet: open questions, one line each;
-  * Client functions: the functions that build or read the packet, and what each does with it.
+  * What the client does with it: how the client fills in or uses the fields, in plain words.
 
 Write for someone who has never seen the packet before: short sentences, everyday words, and no doubt-words scattered through the text. Put open questions under Not known yet. Say when a meaning is worked out from context, and never guess one.
 
-Every client function you cite must be a real function of the current retail client. State the client build the page is current for.
+Do not put client function names or addresses on a page: they change with every client update. Give them in the pull request instead, so your change can be checked. State the client version the page was checked against.
 
 Describe packets in your own words; do not paste client code. If a page uses someone else's names, tables or layout, name the project and its license on the page. Fields, sizes and meanings are facts and may be stated freely. Disassembly listings and decompiler output are not.
